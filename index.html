@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="rose">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="iExbroKtO4ZRq3ZjUsyY8JJowXvx-yHOy4yQq0iS6vY" />
     
-    <title>PinkDays - Period Tracker</title>
+    <title>PinkDays - Private Period Tracker & Menstrual Calendar</title>
 
-    <meta name="description" content="PinkDays is a simple period tracker and menstrual calendar. Log your flow, view your cycle history, and predict your fertile days. Backup your data or use it completely offline.">
-    <meta name="keywords" content="period tracker, menstrual calendar, cycle tracker, fertile window calculator, ovulation predictor, period log, period app, free period tracker, period cycle history, menstrual health, pregnancy planning, pinkdays, simple period tracker">
+    <meta name="description" content="PinkDays is a private, lightweight period tracker and menstrual calendar. Log symptoms, flow, and moods, predict fertile days, track cycle phases, and keep your health data 100% private.">
+    <meta name="keywords" content="period tracker, menstrual calendar, cycle phases, symptom log, mood tracker, fertile window calculator, ovulation predictor, private period tracker, pinkdays">
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://pinkdays.vercel.app/">
@@ -16,112 +16,113 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://pinkdays.vercel.app/">
-    <meta property="og:title" content="PinkDays - Period Tracker">
-    <meta property="og:description" content="PinkDays is a simple period tracker and menstrual calendar. Log your flow, view your cycle history, and predict your fertile days. Backup your data or use it completely offline.">
+    <meta property="og:title" content="PinkDays - Private Period Tracker">
+    <meta property="og:description" content="Private, lightweight period tracker with 4-phase cycle insights, symptom logging, and offline security.">
     <meta property="og:image" content="https://pinkdays.vercel.app/assets/logo.png">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary">
     <meta property="twitter:url" content="https://pinkdays.vercel.app/">
-    <meta property="twitter:title" content="PinkDays - Period Tracker">
-    <meta property="twitter:description" content="PinkDays is a simple period tracker and menstrual calendar. Log your flow, view your cycle history, and predict your fertile days. Backup your data or use it completely offline.">
+    <meta property="twitter:title" content="PinkDays - Private Period Tracker">
+    <meta property="twitter:description" content="Private, lightweight period tracker with 4-phase cycle insights, symptom logging, and offline security.">
     <meta property="twitter:image" content="https://pinkdays.vercel.app/assets/logo.png">
 
-    <!-- PWA and Mobile App Configuration -->
+    <!-- PWA Configuration -->
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#ff5c7c">
 
-   <!-- Updated Favicon Links -->
+    <!-- Favicon Links -->
     <link rel="icon" href="/assets/logo.png" type="image/png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/assets/logo.png">
-    <link rel="shortcut icon" href="/assets/logo.png">
     <link rel="apple-touch-icon" href="/assets/logo.png">
-    <link rel="apple-touch-icon" sizes="76x76" href="/assets/logo.png">
-    <link rel="apple-touch-icon" sizes="120x120" href="/assets/logo.png">
-    <link rel="apple-touch-icon" sizes="152x152" href="/assets/logo.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo.png">
-
     
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="PinkDays">
-    <meta name="application-name" content="PinkDays">    
-    <meta name="msapplication-TileImage" content="/assets/logo.png">
-    <meta name="msapplication-TileColor" content="#ff5c7c">
-    <meta name="theme-color" content="#ff5c7c">
 
-    <link href="/assets/output.css" rel="stylesheet">
+    <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">    <!-- Font Awesome CDN -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
     
-   <link rel="stylesheet" href="assets/styles.css">
+    <!-- Tailwind CSS (Play CDN for utilities) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <link rel="stylesheet" href="assets/styles.css">
 </head>
-<body class="text-gray-800 app-bg min-h-screen">
+<body class="app-bg">
 
     <!-- =========== AUTHENTICATION SCREEN =========== -->
-<div id="auth-container" class="auth-form-container screen-transition is-transparent hidden">
-    <div class="w-full max-w-md">
-        <div class="glass-card p-8 sm:p-10 rounded-2xl">
-            <div class="text-center mb-8">
-                <div class="flex justify-center items-center gap-2 mb-4">
-                    <img src="/assets/logo_t.png" alt="Logo" class="w-12 h-12" onerror="this.style.display='none'">
-                    <h1 class="text-5xl font-bold main-gradient-text">PinkDays</h1>
+    <div id="auth-container" class="auth-form-container screen-transition is-transparent hidden">
+        <div class="w-full max-w-sm mx-auto px-4">
+            <div class="glass-card p-7 sm:p-8 rounded-3xl shadow-xl">
+                <div class="text-center mb-6">
+                    <div class="flex justify-center items-center gap-2.5 mb-2">
+                        <img src="/assets/logo_t.png" alt="Logo" width="48" height="48" style="width: 48px; height: 48px; object-fit: contain;" onerror="this.style.display='none'">
+                        <h1 class="text-3xl font-extrabold main-gradient-text">PinkDays</h1>
+                    </div>
+                    <p class="text-xs text-gray-500">Private, lightweight period tracker & cycle guide.</p>
                 </div>
-                <p class="text-gray-600">A simple period tracker and menstrual calendar.</p>
-            </div>
-            
-            <div class="space-y-4">
-                <input id="email-input" type="email" placeholder="Email" class="w-full px-4 py-3 soft-input rounded-2xl px-5 py-4">
-                <div class="relative">
-                    <input id="password-input" type="password" placeholder="Password" class="w-full px-4 py-3 soft-input rounded-2xl px-5 py-4">
-                    <button id="password-toggle" class="absolute inset-y-0 right-0 flex items-center px-4 text-gray-600">
-                        <i id="eye-open-icon" class="fas fa-eye"></i>
-                        <i id="eye-closed-icon" class="fas fa-eye-slash hidden"></i>
+                
+                <div class="space-y-3">
+                    <input id="email-input" type="email" placeholder="Email" class="w-full px-4 py-3 soft-input rounded-2xl text-xs">
+                    <div class="relative">
+                        <input id="password-input" type="password" placeholder="Password" class="w-full px-4 py-3 soft-input rounded-2xl text-xs">
+                        <button id="password-toggle" class="absolute inset-y-0 right-0 flex items-center px-3.5 text-gray-500 hover:text-gray-700" aria-label="Toggle password visibility">
+                            <i id="eye-open-icon" class="fas fa-eye text-xs"></i>
+                            <i id="eye-closed-icon" class="fas fa-eye-slash text-xs hidden"></i>
+                        </button>
+                    </div>
+                    <div class="flex justify-end items-center">
+                        <a id="forgot-password-link" href="#" class="text-[11px] text-pink-600 hover:underline">Forgot Password?</a>
+                    </div>
+                </div>
+
+                <div id="auth-error-message" class="text-red-500 text-[11px] mt-2 text-center min-h-[1rem]"></div>
+
+                <div class="flex items-center gap-2.5 mt-3">
+                    <button id="signin-btn" class="w-full py-2.5 text-white font-semibold rounded-2xl shadow-md hover-lift btn-shadow main-gradient-box flex justify-center items-center h-10 text-xs">
+                        <span class="button-text font-bold">Sign In</span>
+                        <i class="fas fa-spinner fa-spin hidden"></i>
+                    </button>
+                    <button id="signup-btn" class="w-full py-2.5 font-semibold rounded-2xl border soft-input hover-lift flex justify-center items-center h-10 text-xs">
+                        <span class="button-text font-bold">Sign Up</span>
+                        <i class="fas fa-spinner fa-spin hidden"></i>
                     </button>
                 </div>
-                <div class="flex justify-end items-center">
-                    <a id="forgot-password-link" href="#" class="text-sm text-pink-600 hover:underline">Forgot Password?</a>
+                
+                <div class="flex items-center my-3.5">
+                    <hr class="flex-grow border-t border-gray-200">
+                    <span class="px-2.5 text-gray-400 text-[10px] font-semibold">OR</span>
+                    <hr class="flex-grow border-t border-gray-200">
                 </div>
-            </div>
 
-            <div id="auth-error-message" class="text-red-600 text-sm mt-4 text-center h-4"></div>
-
-            <div class="flex items-center gap-2 mt-4">
-                <button id="signin-btn" class="w-full py-3 text-white font-semibold rounded-2xl shadow-md hover-lift btn-shadow main-gradient-box text-white font-bold flex justify-center items-center h-12">
-                    <span class="button-text">Sign In</span>
+                <button id="google-signin-btn" class="w-full flex items-center justify-center gap-2.5 py-2.5 soft-input rounded-2xl hover:bg-gray-50/50 transition h-10">
+                    <img src="/assets/google.webp" alt="Google Icon" width="16" height="16" style="width: 16px; height: 16px; object-fit: contain;">
+                    <span class="button-text text-xs font-semibold">Continue with Google</span>
                     <i class="fas fa-spinner fa-spin hidden"></i>
                 </button>
-                <button id="signup-btn" class="w-full py-3 text-gray-700 bg-white/60 backdrop-blur-sm border border-gray-200 font-semibold rounded-2xl hover:bg-white/80 transition-colors hover-lift flex justify-center items-center h-12">
-                    <span class="button-text">Sign Up</span>
-                    <i class="fas fa-spinner fa-spin hidden"></i>
+
+                <button id="offline-btn" class="w-full text-center mt-2.5 py-2.5 soft-input font-medium rounded-2xl hover-lift">
+                    <span class="text-xs font-bold">Continue as Guest</span>
+                    <span class="block text-[10px] text-gray-500 font-normal">🔒 Stored only on this device</span>
                 </button>
             </div>
-            
-            <div class="flex items-center my-6">
-                <hr class="flex-grow border-t border-gray-300">
-                <span class="px-3 text-gray-500 text-sm">OR</span>
-                <hr class="flex-grow border-t border-gray-300">
-            </div>
 
-            <button id="google-signin-btn" class="w-full flex items-center justify-center gap-3 py-3 soft-input rounded-2xl p-3 hover:bg-gray-100 transition h-12">
-                <img src="/assets/google.webp" alt="Google Icon" class="w-5 h-5 button-icon">
-                <span class="button-text">Continue with Google</span>
-                <i class="fas fa-spinner fa-spin hidden"></i>
-            </button>
-
-            <button id="offline-btn" class="w-full text-center mt-3 py-3 text-gray-700 bg-white/50 backdrop-blur-sm border border-gray-200 font-semibold rounded-2xl hover:bg-white/70 transition-colors hover-lift">
-                Continue as Guest
-                <span class="block text-xs font-normal text-gray-600">(Saves data only on this device)</span>
-            </button>
-        </div>
-
-            <div class="text-center mt-8">
-                <a href="mailto:arunthomas04042001@gmail.com" class="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-pink-600 transition-colors">
-                    <i class="fas fa-envelope"></i>
-                    Contact Developer
+            <div class="text-center mt-5">
+                <a href="mailto:arunthomashyd@gmail.com" class="inline-flex items-center gap-1.5 text-[11px] text-gray-500 hover:text-pink-500 transition-colors">
+                    <i class="fas fa-envelope"></i> Contact Developer
                 </a>
             </div>
         </div>
@@ -129,166 +130,478 @@
 
     <!-- =========== MAIN APPLICATION =========== -->
     <div id="app-wrapper" class="hidden screen-transition">
-        <div id="app-container" class="max-w-xl mx-auto p-4">
-            <header class="relative flex justify-center items-center my-6 w-full h-10">
-                <div class="flex items-center gap-2">
-                    <img src="/assets/logo_t.png" alt="PinkDays Logo" class="w-10 h-10" onerror="this.style.display='none'">
-                    <h1 class="text-4xl font-bold main-gradient-text">PinkDays</h1>
+        <div id="app-container" class="max-w-md mx-auto p-3 sm:p-4 pb-12">
+            
+            <!-- App Header -->
+            <header class="app-header">
+                <div class="header-left">
+                    <img src="/assets/logo_t.png" alt="PinkDays Logo" width="32" height="32" style="width: 32px; height: 32px; min-width: 32px; min-height: 32px; object-fit: contain;" onerror="this.style.display='none'">
+                    <h1 class="text-2xl font-extrabold main-gradient-text tracking-tight">PinkDays</h1>
                 </div>
-                <div id="user-controls" class="absolute right-0 top-0 h-full flex items-center z-20"></div>
+                <div class="header-right">
+                    <!-- Discreet Mode Button -->
+                    <button id="discreet-toggle-btn" class="header-btn" title="Toggle Discreet Mode" aria-label="Toggle Discreet Mode">
+                        <i id="discreet-icon" class="fas fa-eye text-xs"></i>
+                    </button>
+                    <!-- Quick Theme Toggle -->
+                    <button id="quick-theme-btn" class="header-btn" title="Toggle Theme" aria-label="Toggle Theme">
+                        <i class="fas fa-palette text-xs"></i>
+                    </button>
+                    <!-- User / Logout Controls Container -->
+                    <div id="user-controls"></div>
+                </div>
             </header>
 
-            <nav class="flex justify-center glass-card rounded-2xl p-1.5 flex gap-1 mb-6">
-                <button data-tab="stats" class="tab-btn flex-1 py-2 px-4 rounded-2xl font-semibold transition-all duration-200 active">Stats</button>
-                <button data-tab="calendar" class="tab-btn flex-1 py-2 px-4 rounded-2xl font-semibold transition-all duration-200">Calendar</button>
-                <button data-tab="settings" class="tab-btn flex-1 py-2 px-4 rounded-2xl font-semibold transition-all duration-200">Settings</button>
+            <!-- Navigation Tabs -->
+            <nav class="app-nav">
+                <button data-tab="stats" class="tab-btn active">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Cycle</span>
+                </button>
+                <button data-tab="calendar" class="tab-btn">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Calendar</span>
+                </button>
+                <button data-tab="settings" class="tab-btn">
+                    <i class="fas fa-sliders"></i>
+                    <span>Settings</span>
+                </button>
             </nav>
 
             <div id="tab-content">
-                <!-- Stats Tab -->
-                <div id="stats-tab" class="tab-pane space-y-6">
-                    <section class="main-gradient-box text-white p-6 rounded-2xl shadow-lg text-center">
-                        <h3 class="text-lg font-semibold mb-2 opacity-90">Period In</h3>
-                        <p id="next-period-countdown" class="text-5xl font-bold">--</p>
-                        <p id="next-period-date" class="text-lg opacity-80 h-5 mt-2"></p>
+                <!-- ================= STATS / CYCLE TAB ================= -->
+                <div id="stats-tab" class="tab-pane">
+                    
+                    <!-- Circular Cycle Progress Ring Card -->
+                    <section class="glass-card p-5 sm:p-6 rounded-3xl text-center flex flex-col items-center">
+                        <div class="cycle-ring-container">
+                            <svg class="cycle-ring-svg" viewBox="0 0 200 200">
+                                <circle class="cycle-ring-bg" cx="100" cy="100" r="90"></circle>
+                                <circle id="cycle-ring-progress" class="cycle-ring-progress" cx="100" cy="100" r="90"></circle>
+                            </svg>
+                            <div class="cycle-ring-content">
+                                <span id="current-phase-badge" class="phase-badge phase-follicular mb-1">
+                                    <i class="fas fa-sparkles"></i> Follicular
+                                </span>
+                                <p id="cycle-day-display" class="text-3xl font-extrabold main-gradient-text tracking-tight sensitive-data">Day --</p>
+                                <p id="cycle-total-days-display" class="text-[11px] text-gray-500 font-medium sensitive-data">of -- days</p>
+                            </div>
+                        </div>
+
+                        <!-- Period Countdown Status -->
+                        <div class="mt-2.5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full soft-input">
+                            <span class="text-xs text-gray-500 font-medium">Period status:</span>
+                            <span id="next-period-countdown" class="text-xs font-bold main-gradient-text sensitive-data">--</span>
+                            <span id="next-period-date" class="text-[11px] text-gray-400 sensitive-data"></span>
+                        </div>
                     </section>
-                    <section class="glass-card p-6 rounded-2xl text-center">
-                        <h3 class="text-lg font-semibold mb-2 text-gray-700">Fertile During</h3>
-                        <p id="next-fertile-window" class="text-3xl font-bold main-gradient-text">--</p>
+
+                    <!-- Phase Insights Card -->
+                    <section id="phase-insights-card" class="glass-card p-4 rounded-2xl border-l-4 border-pink-400">
+                        <div class="flex items-start gap-3">
+                            <div id="phase-insight-icon" class="text-2xl mt-0.5">🌱</div>
+                            <div class="flex-1 text-left">
+                                <h3 id="phase-insight-title" class="font-bold text-xs sm:text-sm text-gray-800">Follicular Phase: Energy Rising</h3>
+                                <p id="phase-insight-desc" class="text-xs text-gray-600 mt-1 leading-relaxed">
+                                    Estrogen levels are steadily climbing. You may notice higher focus, optimism, and endurance. Great time for social activities and workouts.
+                                </p>
+                                <div class="mt-2 pt-2 border-t border-gray-100/60 flex items-center gap-1.5 text-[11px] text-pink-600 font-medium">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <span id="phase-insight-tip">Tip: Stay hydrated and fuel with lean proteins and fresh greens.</span>
+                                </div>
+                            </div>
+                        </div>
                     </section>
-                    <section class="glass-card p-6 rounded-2xl">
-                        <div class="grid grid-cols-2 gap-4 text-center">
+
+                    <!-- Quick Log Today Button -->
+                    <div>
+                        <button id="quick-log-today-btn" class="w-full py-3.5 main-gradient-box text-white font-bold rounded-2xl shadow-md hover-lift btn-shadow flex items-center justify-center gap-2 text-xs sm:text-sm">
+                            <i class="fas fa-plus-circle text-base"></i>
+                            <span>Log Today's Flow & Symptoms</span>
+                        </button>
+                    </div>
+
+                    <!-- Fertile Window & Ovulation Card -->
+                    <section class="glass-card p-4 rounded-2xl">
+                        <div class="flex justify-between items-center mb-1">
+                            <div class="flex items-center gap-1.5">
+                                <i class="fas fa-sun text-cyan-500 text-xs"></i>
+                                <h3 class="text-xs font-semibold text-gray-700">Estimated Fertile Window</h3>
+                            </div>
+                            <span id="ovulation-day-label" class="text-[10px] font-semibold text-cyan-600 px-2 py-0.5 bg-cyan-50 rounded-full">Ovulation ~ Day 14</span>
+                        </div>
+                        <p id="next-fertile-window" class="text-lg sm:text-xl font-bold text-cyan-600 text-center sensitive-data py-0.5">--</p>
+                    </section>
+
+                    <!-- Cycle Stats & Regularity Grid -->
+                    <section class="glass-card p-4 rounded-2xl">
+                        <div class="grid grid-cols-3 gap-2 text-center divide-x divide-gray-100">
                             <div>
-                                <p class="text-gray-600">Avg. Cycle Length</p>
-                                <p id="avg-cycle-length" class="text-2xl font-bold main-gradient-text">--</p>
+                                <p class="text-[11px] text-gray-500">Avg. Cycle</p>
+                                <p id="avg-cycle-length" class="text-base font-bold main-gradient-text mt-0.5 sensitive-data">--</p>
                             </div>
                             <div>
-                                <p class="text-gray-600">Avg. Period Length</p>
-                                <p id="avg-period-length" class="text-2xl font-bold main-gradient-text">--</p>
+                                <p class="text-[11px] text-gray-500">Avg. Period</p>
+                                <p id="avg-period-length" class="text-base font-bold main-gradient-text mt-0.5 sensitive-data">--</p>
+                            </div>
+                            <div>
+                                <p class="text-[11px] text-gray-500">Regularity</p>
+                                <p id="cycle-regularity-badge" class="text-[10px] font-bold text-emerald-600 bg-emerald-50 py-0.5 px-1 rounded-md mt-0.5 inline-block">Regular</p>
                             </div>
                         </div>
                     </section>
                     
-                    <div id="detailed-analysis" class="hidden space-y-6">
-                        <section class="glass-card p-6 rounded-2xl">
-                            <h3 class="text-lg font-semibold mb-4 text-center">Average Flow Analysis</h3>
-                            <div id="flow-analysis" class="text-center text-gray-600">
-                            </div>
+                    <!-- Detailed Analysis Accordion -->
+                    <div id="detailed-analysis" class="hidden space-y-3">
+                        <section class="glass-card p-4 rounded-2xl">
+                            <h3 class="text-xs font-bold mb-2.5 text-center text-gray-700">Average Flow Breakdown</h3>
+                            <div id="flow-analysis" class="text-center text-gray-600"></div>
                         </section>
-                        <section class="glass-card p-6 rounded-2xl">
-                            <h3 class="text-lg font-semibold mb-4 text-center">Period History</h3>
-                            <ul id="period-history-list" class="space-y-3">
-                            </ul>
+                        <section class="glass-card p-4 rounded-2xl">
+                            <h3 class="text-xs font-bold mb-2.5 text-center text-gray-700">Cycle History & Logs</h3>
+                            <ul id="period-history-list" class="space-y-2"></ul>
                         </section>
                     </div>
-                    <div class="text-center mt-6">
-                        <button id="show-analysis-btn" class="inline-flex items-center gap-2 px-6 py-3 main-gradient-box text-white font-semibold rounded-full hover-lift btn-shadow text-white font-bold transition-all">
-                            Detailed analysis <span id="analysis-arrow" class="text-2xl leading-none font-light">+</span>
+
+                    <div class="text-center">
+                        <button id="show-analysis-btn" class="inline-flex items-center gap-1.5 px-4 py-2 soft-input text-gray-700 font-semibold rounded-full hover-lift text-xs transition-all">
+                            <span>Detailed Trends & Logs</span>
+                            <span id="analysis-arrow" class="text-sm font-bold">+</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Calendar Tab -->
+                <!-- ================= CALENDAR TAB ================= -->
                 <div id="calendar-tab" class="tab-pane hidden">
-                    <main class="glass-card p-6 rounded-2xl">
-                        <div class="flex items-center justify-between mb-4">
-                            <button id="prev-month-btn" class="p-2 rounded-full hover:bg-gray-100">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    <main class="glass-card p-4 sm:p-5 rounded-3xl flex flex-col gap-3">
+                        <div class="flex items-center justify-between">
+                            <button id="prev-month-btn" class="p-2 rounded-full soft-input hover-lift" aria-label="Previous Month">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
                             </button>
-                            <h2 id="month-year" class="text-xl font-semibold main-gradient-text cursor-pointer hover:underline"></h2>
-                            <button id="next-month-btn" class="p-2 rounded-full hover:bg-gray-100">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            <h2 id="month-year" class="text-base font-bold main-gradient-text cursor-pointer hover:underline"></h2>
+                            <button id="next-month-btn" class="p-2 rounded-full soft-input hover-lift" aria-label="Next Month">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                             </button>
                         </div>
-                        <div class="grid grid-cols-7 text-center font-medium text-gray-500 mb-2">
+                        
+                        <div class="grid grid-cols-7 text-center text-[11px] font-semibold text-gray-400 mb-1">
                             <div class="sunday-text">Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
                         </div>
+                        
                         <div id="calendar-grid" class="calendar-grid"></div>
-                        <div class="mt-4 pt-4 border-t flex justify-center items-center gap-4 text-xs text-gray-600">
-                            <div class="flex items-center"><span class="legend-dot bg-pink-300"></span>Period</div>
-                            <div class="flex items-center"><span class="legend-dot bg-cyan-200"></span>Fertile</div>
-                            <div class="flex items-center"><span class="legend-dot predicted-day border border-pink-200"></span>Predicted</div>
+
+                        <!-- Calendar Legend -->
+                        <div class="mt-3 pt-2.5 border-t border-gray-100 flex flex-wrap justify-center items-center gap-x-3 gap-y-1 text-[11px] text-gray-500">
+                            <div class="flex items-center"><span class="legend-dot bg-rose-400"></span>Period</div>
+                            <div class="flex items-center"><span class="legend-dot bg-cyan-300"></span>Fertile</div>
+                            <div class="flex items-center"><span class="legend-dot predicted-day border border-rose-300"></span>Predicted</div>
+                            <div class="flex items-center"><span class="w-2 h-2 rounded-full bg-purple-500 mr-1"></span>Symptom</div>
+                            <div class="flex items-center"><span class="w-2 h-2 rounded-full bg-amber-400 mr-1"></span>Mood</div>
                         </div>
-                        <div class="text-center mt-4 pt-4 border-t">
-                            <button id="log-period-btn" class="w-full main-gradient-box text-white font-bold py-3 px-6 rounded-2xl shadow-md hover:opacity-90 transition-opacity">Log New Period</button>
+
+                        <!-- Calendar Actions -->
+                        <div class="grid grid-cols-2 gap-2.5 mt-2 pt-2.5 border-t border-gray-100">
+                            <button id="log-today-cal-btn" class="py-2.5 soft-input font-bold rounded-2xl hover-lift text-xs">
+                                <i class="fas fa-feather mr-1"></i> Log Today
+                            </button>
+                            <button id="log-period-btn" class="py-2.5 main-gradient-box text-white font-bold rounded-2xl shadow-md hover-lift btn-shadow text-xs">
+                                <i class="fas fa-calendar-plus mr-1"></i> Log Range
+                            </button>
                         </div>
                     </main>
-                    <div class="mt-6 p-4 bg-red-100 text-red-800 rounded-2xl shadow-sm text-sm border-l-4 border-red-500 text-center">
-                        <p class="font-semibold">Disclaimer:</p>
-                        <p>All predictions and information in this app are estimates and should not be considered medical advice.</p>
+
+                    <div class="p-3 bg-rose-50 text-rose-800 rounded-2xl text-[11px] border-l-4 border-rose-400">
+                        <p class="font-bold mb-0.5">Medical Disclaimer:</p>
+                        <p>All predictions and fertility windows are mathematical estimates and should not be used as contraception or medical advice.</p>
                     </div>
                 </div>
 
-                <!-- Settings Tab -->
+                <!-- ================= SETTINGS TAB ================= -->
                 <div id="settings-tab" class="tab-pane hidden">
-                    <div class="space-y-6">
-                        <section class="glass-card p-6 rounded-2xl">
-                            <h3 class="text-xl font-semibold text-center mb-6 main-gradient-text">Backup & Restore</h3>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div class="text-center">
-                                    <button id="import-data-btn" class="w-full flex items-center justify-center gap-2 bg-white text-pink-500 font-bold py-3 px-6 rounded-2xl shadow-md border-2 border-pink-400 text-pink-500 bg-white/50 backdrop-blur-sm hover:bg-pink-50 hover-lift transition-all">
-                                    <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM6.293 6.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L11 5.414V13a1 1 0 11-2 0V5.414L7.707 6.707a1 1 0 01-1.414 0z" clip-rule="evenodd" /></svg> Import
-                                    </button>
-                                    <input type="file" id="upload-data-input" class="hidden" accept=".json">
-                                </div>
-                                <div class="text-center">
-                                    <button id="export-data-btn" class="w-full flex items-center justify-center gap-2 main-gradient-box text-white font-bold py-3 px-6 rounded-2xl shadow-md hover-lift btn-shadow text-white font-bold transition-all">
-                                    <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd" /></svg> Export
-                                    </button>
-                                </div>
-                            </div>
-                        </section>
+                    
+                    <!-- Theme Selector Section -->
+                    <section class="glass-card p-4 sm:p-5 rounded-2xl">
+                        <h3 class="text-xs font-bold text-center mb-3 main-gradient-text uppercase tracking-wider">Appearance & Themes</h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <button data-theme-val="rose" class="theme-option-btn active-theme p-2.5 rounded-2xl soft-input text-center flex flex-col items-center gap-1">
+                                <span class="w-5 h-5 rounded-full bg-gradient-to-r from-pink-400 to-rose-400 shadow-sm"></span>
+                                <span class="text-[11px] font-semibold">Rose Pink</span>
+                            </button>
+                            <button data-theme-val="lavender" class="theme-option-btn p-2.5 rounded-2xl soft-input text-center flex flex-col items-center gap-1">
+                                <span class="w-5 h-5 rounded-full bg-gradient-to-r from-purple-400 to-indigo-400 shadow-sm"></span>
+                                <span class="text-[11px] font-semibold">Lavender</span>
+                            </button>
+                            <button data-theme-val="sage" class="theme-option-btn p-2.5 rounded-2xl soft-input text-center flex flex-col items-center gap-1">
+                                <span class="w-5 h-5 rounded-full bg-gradient-to-r from-emerald-400 to-teal-400 shadow-sm"></span>
+                                <span class="text-[11px] font-semibold">Sage Glow</span>
+                            </button>
+                            <button data-theme-val="midnight" class="theme-option-btn p-2.5 rounded-2xl soft-input text-center flex flex-col items-center gap-1">
+                                <span class="w-5 h-5 rounded-full bg-gradient-to-r from-gray-800 to-slate-900 shadow-sm border border-pink-400"></span>
+                                <span class="text-[11px] font-semibold">Midnight</span>
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Cycle Calculations & Luteal Settings -->
+                    <section class="glass-card p-4 sm:p-5 rounded-2xl space-y-3">
+                        <h3 class="text-xs font-bold text-center main-gradient-text uppercase tracking-wider">Cycle Calculation Settings</h3>
                         
-                        <section class="glass-card p-6 rounded-2xl">
-                            <h3 class="text-xl font-semibold text-center mb-6 main-gradient-text">Override Average Cycle Length (days)</h3>
-                            <div class="space-y-4">
-                                <div class="mb-4">
-                                    <div class="flex items-center space-x-2">
-                                        <input type="number" id="cycle-length-input-settings" class="flex-1 p-3 soft-input rounded-2xl p-4 transition-colors" placeholder="e.g. 28">
-                                        <button id="save-cycle-override-btn" class="px-6 py-3 main-gradient-box text-white font-semibold rounded-2xl shadow-md hover-lift btn-shadow text-white font-bold transition-all" aria-label="Save">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17L4 12"/></svg>
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="flex justify-center">
-                                    <button id="recalculate-btn-settings" class="text-sm text-pink-600 hover:underline">Auto-calculate from history</button>
-                                </div>
+                        <div>
+                            <label for="cycle-length-input-settings" class="block text-[11px] font-semibold text-gray-600 mb-1">Average Cycle Length (Days)</label>
+                            <div class="flex items-center gap-2">
+                                <input type="number" id="cycle-length-input-settings" class="flex-1 p-2.5 soft-input rounded-2xl text-xs" placeholder="e.g. 28" min="15" max="60">
+                                <button id="save-cycle-override-btn" class="px-4 py-2.5 main-gradient-box text-white font-bold rounded-2xl shadow-md hover-lift btn-shadow text-xs" aria-label="Save">
+                                    Save
+                                </button>
                             </div>
-                        </section>
+                        </div>
 
-                        <section class="text-center">
-                            <button id="reset-data-btn" class="w-full bg-red-600 text-white font-bold py-3 px-6 rounded-2xl shadow-md hover:bg-red-700 transition-colors">Reset All Data</button>
-                        </section>
-                    </div>
+                        <div>
+                            <label for="luteal-length-input-settings" class="block text-[11px] font-semibold text-gray-600 mb-1">Luteal Phase Length (Default: 14 days)</label>
+                            <div class="flex items-center gap-2">
+                                <input type="number" id="luteal-length-input-settings" class="flex-1 p-2.5 soft-input rounded-2xl text-xs" placeholder="14" min="10" max="18" value="14">
+                                <button id="save-luteal-btn" class="px-4 py-2.5 soft-input font-bold rounded-2xl hover-lift text-xs" aria-label="Save Luteal Length">
+                                    Set
+                                </button>
+                            </div>
+                            <p class="text-[10px] text-gray-400 mt-1">Controls ovulation calculation precision (typically 12-16 days before next period).</p>
+                        </div>
 
-                    <footer class="text-center py-6 mt-4">
-                        <a href="mailto:arunthomas04042001@gmail.com" class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-pink-500 transition-colors">
-                            <i class="fas fa-envelope"></i>
-                            Contact Developer
+                        <div class="pt-1 text-center">
+                            <button id="recalculate-btn-settings" class="text-xs text-pink-600 font-semibold hover:underline">
+                                <i class="fas fa-rotate-right mr-1"></i> Auto-calculate weighted average from history
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Doctor / Medical Report Export -->
+                    <section class="glass-card p-4 sm:p-5 rounded-2xl text-center space-y-2">
+                        <h3 class="text-xs font-bold main-gradient-text uppercase tracking-wider">Doctor / OB-GYN Medical Report</h3>
+                        <p class="text-[11px] text-gray-500">Generate a clean, printable medical report with your cycle regularities, flow metrics, and symptom history.</p>
+                        <button id="open-doctor-report-btn" class="w-full py-2.5 soft-input font-bold rounded-2xl hover-lift flex items-center justify-center gap-2 text-xs">
+                            <i class="fas fa-file-medical text-rose-500"></i>
+                            <span>View & Print Doctor Report</span>
+                        </button>
+                    </section>
+
+                    <!-- Backup & Restore Data -->
+                    <section class="glass-card p-4 sm:p-5 rounded-2xl">
+                        <h3 class="text-xs font-bold text-center mb-3 main-gradient-text uppercase tracking-wider">Backup & Privacy Data Control</h3>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button id="import-data-btn" class="w-full flex items-center justify-center gap-1.5 soft-input font-bold py-2.5 px-3 rounded-2xl hover-lift text-xs">
+                                <i class="fas fa-file-import text-pink-500"></i> Import JSON
+                            </button>
+                            <input type="file" id="upload-data-input" class="hidden" accept=".json">
+                            
+                            <button id="export-data-btn" class="w-full flex items-center justify-center gap-1.5 main-gradient-box text-white font-bold py-2.5 px-3 rounded-2xl shadow-md hover-lift btn-shadow text-xs">
+                                <i class="fas fa-file-export"></i> Export JSON
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Reset Data -->
+                    <section class="text-center pt-1">
+                        <button id="reset-data-btn" class="w-full bg-rose-500/10 text-rose-600 border border-rose-200 font-bold py-2.5 px-4 rounded-2xl hover:bg-rose-500 hover:text-white transition-colors text-xs">
+                            <i class="fas fa-trash-alt mr-1"></i> Reset All Data
+                        </button>
+                    </section>
+
+                    <footer class="text-center py-3 text-[11px] text-gray-400">
+                        <p>PinkDays v2.0 • 100% On-Device Privacy</p>
+                        <a href="mailto:arunthomashyd@gmail.com" class="inline-flex items-center gap-1 mt-1 text-gray-500 hover:text-pink-500 transition-colors">
+                            <i class="fas fa-envelope"></i> Contact Developer
                         </a>
                     </footer>
                 </div>
             </div>
         </div>
         
-        <!-- MODALS -->
-        <div id="welcome-modal" class="modal-backdrop hidden"><div class="glass-card p-8 rounded-2xl w-11/12 max-w-md text-center"><img src="assets/logo_t.png" alt="PinkDays Logo" class="w-16 h-16 mx-auto mb-4" onerror="this.style.display='none'"><h2 class="text-2xl font-bold mb-4 main-gradient-text">Welcome to PinkDays!</h2><p class="text-gray-600 mb-6">Here's a quick look at what you can do:</p><ul class="text-left space-y-3 mb-8"><li class="flex items-center"><span class="text-2xl mr-4">🗓️</span><span>Track your period & flow on the <b>Calendar</b>.</span></li><li class="flex items-center"><span class="text-2xl mr-4">📈</span><span>View predictions & history in the <b>Stats</b> tab.</span></li><li class="flex items-center"><span class="text-2xl mr-4">🔮</span><span>See your estimated <b>fertile window</b> automatically.</span></li><li class="flex items-center"><span class="text-2xl mr-4">⚙️</span><span><b>Export</b> or <b>Import</b> your data in Settings.</span></li></ul><button id="close-welcome-btn" class="w-full main-gradient-box text-white font-bold py-3 px-6 rounded-2xl shadow-md hover:opacity-90 transition-opacity">Let's Get Started!</button></div></div>
-        <div id="log-period-modal" class="modal-backdrop hidden"><div class="glass-card p-6 rounded-2xl w-11/12 max-w-md"><h2 class="text-2xl font-bold mb-4 text-center main-gradient-text">Log Period</h2><div class="grid grid-cols-2 gap-4 mb-4"><div><label for="start-date-input" class="block text-sm font-medium text-gray-700">Start Date</label><input type="date" id="start-date-input" class="mt-1 w-full soft-input rounded-2xl p-3"></div><div><label for="end-date-input" class="block text-sm font-medium text-gray-700">End Date</label><input type="date" id="end-date-input" class="mt-1 w-full soft-input rounded-2xl p-3"></div></div><h3 class="text-md font-semibold text-center mb-2">Daily Flow</h3><div id="daily-flow-container" class="space-y-2 mb-4 max-h-48 overflow-y-auto p-2 app-bg rounded-2xl border border-pink-100"></div><div class="flex flex-col gap-2"><button id="save-log-btn" class="w-full main-gradient-box text-white font-bold py-3 px-6 rounded-2xl shadow-md hover:opacity-90 transition-opacity">Save</button><button id="cancel-log-btn" class="w-full bg-white text-gray-800 font-bold py-3 px-6 rounded-2xl border border-gray-200 hover:bg-gray-50 transition-colors">Cancel</button></div></div></div>
-        <div id="month-picker-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 modal-backdrop"><div class="glass-card rounded-2xl shadow-2xl p-6 w-full max-w-xs"><div class="flex justify-between items-center mb-4"><button id="prev-year-btn" class="p-2 rounded-full hover:bg-gray-200" aria-label="Previous Year"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg></button><h3 id="picker-year-display" class="text-lg font-semibold text-gray-800">2025</h3><button id="next-year-btn" class="p-2 rounded-full hover:bg-gray-200" aria-label="Next Year"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></button></div><div id="month-grid" class="grid grid-cols-4 gap-2"></div><div class="flex justify-end mt-4"><button id="close-month-picker-btn" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-2xl hover:bg-gray-300">Close</button></div></div></div>
-        <div id="confirm-modal" class="modal-backdrop hidden"><div class="glass-card p-8 rounded-2xl w-11/12 max-w-md text-center"><h2 id="confirm-title" class="text-2xl font-bold mb-2"></h2><p id="confirm-message" class="text-gray-600 mb-6"></p><div id="confirm-options-container" class="flex gap-4"></div></div></div>
+        <!-- ================= MODALS ================= -->
+
+        <!-- Day Detail & Quick-Log Modal -->
+        <div id="day-detail-modal" class="modal-backdrop hidden">
+            <div class="glass-card p-5 sm:p-6 rounded-3xl w-full max-w-sm max-h-[90vh] overflow-y-auto space-y-3.5">
+                <div class="flex justify-between items-center border-b border-gray-100 pb-2">
+                    <div>
+                        <h2 id="day-modal-date-title" class="text-base sm:text-lg font-bold main-gradient-text">Today</h2>
+                        <p id="day-modal-phase-subtitle" class="text-[11px] text-gray-500">Cycle Day -- • Follicular Phase</p>
+                    </div>
+                    <button id="close-day-modal-btn" class="p-1.5 text-gray-400 hover:text-gray-600 rounded-full" aria-label="Close">
+                        <i class="fas fa-times text-sm"></i>
+                    </button>
+                </div>
+
+                <!-- Flow Intensity Selector -->
+                <div>
+                    <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Flow Intensity</label>
+                    <div id="day-flow-selector" class="grid grid-cols-4 gap-1.5">
+                        <button data-flow="spotting" class="flow-option-btn py-1.5 px-1 text-xs font-semibold rounded-xl border soft-input hover-lift">Spotting</button>
+                        <button data-flow="light" class="flow-option-btn py-1.5 px-1 text-xs font-semibold rounded-xl border soft-input hover-lift">Light</button>
+                        <button data-flow="medium" class="flow-option-btn py-1.5 px-1 text-xs font-semibold rounded-xl border soft-input hover-lift">Medium</button>
+                        <button data-flow="heavy" class="flow-option-btn py-1.5 px-1 text-xs font-semibold rounded-xl border soft-input hover-lift">Heavy</button>
+                    </div>
+                </div>
+
+                <!-- Symptoms Chips -->
+                <div>
+                    <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Symptoms</label>
+                    <div id="symptoms-chips-container" class="flex flex-wrap gap-1.5">
+                        <button data-symptom="cramps" class="chip-btn"><i class="fas fa-bolt text-xs"></i> Cramps</button>
+                        <button data-symptom="bloating" class="chip-btn"><i class="fas fa-wind text-xs"></i> Bloating</button>
+                        <button data-symptom="headache" class="chip-btn"><i class="fas fa-brain text-xs"></i> Headache</button>
+                        <button data-symptom="tender_breasts" class="chip-btn"><i class="fas fa-heart text-xs"></i> Tender Breasts</button>
+                        <button data-symptom="acne" class="chip-btn"><i class="fas fa-certificate text-xs"></i> Acne</button>
+                        <button data-symptom="fatigue" class="chip-btn"><i class="fas fa-bed text-xs"></i> Fatigue</button>
+                        <button data-symptom="backache" class="chip-btn"><i class="fas fa-user-injured text-xs"></i> Backache</button>
+                        <button data-symptom="nausea" class="chip-btn"><i class="fas fa-face-grimace text-xs"></i> Nausea</button>
+                        <button data-symptom="cervical_mucus" class="chip-btn"><i class="fas fa-droplet text-xs"></i> Cervical Mucus</button>
+                    </div>
+                </div>
+
+                <!-- Mood Chips -->
+                <div>
+                    <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Mood & Energy</label>
+                    <div id="mood-chips-container" class="flex flex-wrap gap-1.5">
+                        <button data-mood="happy" class="chip-btn">😊 Happy</button>
+                        <button data-mood="energetic" class="chip-btn">⚡ Energetic</button>
+                        <button data-mood="calm" class="chip-btn">🌿 Calm</button>
+                        <button data-mood="moody" class="chip-btn">🎭 Moody</button>
+                        <button data-mood="irritable" class="chip-btn">😤 Irritable</button>
+                        <button data-mood="anxious" class="chip-btn">😰 Anxious</button>
+                        <button data-mood="sad" class="chip-btn">🥺 Sad</button>
+                    </div>
+                </div>
+
+                <!-- Lifestyle & Notes -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between p-2 rounded-xl soft-input">
+                        <span class="text-xs font-semibold text-gray-700"><i class="fas fa-pills text-emerald-500 mr-1.5"></i>Medication / Pill Taken</span>
+                        <input type="checkbox" id="day-pill-checkbox" class="w-4 h-4 text-pink-600 rounded">
+                    </div>
+                    <textarea id="day-notes-input" placeholder="Notes (e.g. pain level, workouts, cravings)..." class="w-full p-2.5 soft-input rounded-2xl text-xs h-14 resize-none"></textarea>
+                </div>
+
+                <!-- Modal Actions -->
+                <div class="flex items-center gap-2 pt-1">
+                    <button id="save-day-log-btn" class="flex-1 py-2.5 main-gradient-box text-white font-bold rounded-2xl shadow-md hover-lift btn-shadow text-xs">
+                        Save Entry
+                    </button>
+                    <button id="delete-day-log-btn" class="py-2.5 px-3.5 bg-rose-50 text-rose-600 font-bold rounded-2xl hover:bg-rose-100 transition-colors text-xs" title="Clear Entry">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Welcome Modal -->
+        <div id="welcome-modal" class="modal-backdrop hidden">
+            <div class="glass-card p-6 sm:p-7 rounded-3xl w-full max-w-sm text-center space-y-3.5">
+                <img src="assets/logo_t.png" alt="PinkDays Logo" width="48" height="48" style="width: 48px; height: 48px; object-fit: contain;" class="mx-auto" onerror="this.style.display='none'">
+                <h2 class="text-xl font-bold main-gradient-text">Welcome to PinkDays!</h2>
+                <p class="text-xs text-gray-500">Your private sanctuary for menstrual health, cycle phase insights, and body literacy.</p>
+                <ul class="text-left text-xs space-y-2 p-3 bg-white/40 rounded-2xl">
+                    <li class="flex items-center gap-2"><span class="text-base">🩸</span><span>Track flow & daily symptoms (cramps, mood, pills).</span></li>
+                    <li class="flex items-center gap-2"><span class="text-base">🌿</span><span>Learn your <b>4 cycle phases</b> & daily body insights.</span></li>
+                    <li class="flex items-center gap-2"><span class="text-base">🔮</span><span>Smart fertile window & ovulation forecasting.</span></li>
+                    <li class="flex items-center gap-2"><span class="text-base">🔒</span><span><b>100% on-device privacy</b> with offline & export control.</span></li>
+                </ul>
+                <button id="close-welcome-btn" class="w-full main-gradient-box text-white font-bold py-2.5 px-5 rounded-2xl shadow-md hover-lift btn-shadow text-xs sm:text-sm">
+                    Let's Get Started!
+                </button>
+            </div>
+        </div>
+
+        <!-- Multi-Day Period Range Modal -->
+        <div id="log-period-modal" class="modal-backdrop hidden">
+            <div class="glass-card p-5 sm:p-6 rounded-3xl w-full max-w-sm space-y-3">
+                <h2 class="text-lg font-bold text-center main-gradient-text">Log Period Range</h2>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label for="start-date-input" class="block text-[11px] font-semibold text-gray-600 mb-1">Start Date</label>
+                        <input type="date" id="start-date-input" class="w-full soft-input rounded-2xl p-2 text-xs">
+                    </div>
+                    <div>
+                        <label for="end-date-input" class="block text-[11px] font-semibold text-gray-600 mb-1">End Date</label>
+                        <input type="date" id="end-date-input" class="w-full soft-input rounded-2xl p-2 text-xs">
+                    </div>
+                </div>
+                <h3 class="text-[11px] font-bold text-gray-600 uppercase tracking-wider text-center">Daily Flow</h3>
+                <div id="daily-flow-container" class="space-y-1.5 max-h-40 overflow-y-auto p-1.5 soft-input rounded-2xl"></div>
+                <div class="flex flex-col gap-2 pt-1">
+                    <button id="save-log-btn" class="w-full main-gradient-box text-white font-bold py-2.5 rounded-2xl shadow-md hover-lift btn-shadow text-xs">Save Period</button>
+                    <button id="cancel-log-btn" class="w-full soft-input font-bold py-2 rounded-2xl text-xs">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Doctor Medical Summary Report Modal -->
+        <div id="doctor-report-modal" class="modal-backdrop hidden">
+            <div class="glass-card p-5 sm:p-6 rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto space-y-3.5">
+                <div class="flex justify-between items-center border-b border-gray-200 pb-2">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold main-gradient-text">OB-GYN / Doctor Health Report</h2>
+                        <p class="text-[11px] text-gray-500">Clinical summary of cycle regularity, flow, and symptoms</p>
+                    </div>
+                    <button id="close-doctor-report-btn" class="p-1.5 text-gray-400 hover:text-gray-600 rounded-full no-print" aria-label="Close">
+                        <i class="fas fa-times text-sm"></i>
+                    </button>
+                </div>
+
+                <div id="doctor-report-content" class="space-y-3 text-xs">
+                    <!-- Dynamic Report Injected via JS -->
+                </div>
+
+                <div class="flex items-center gap-2 pt-2 no-print border-t border-gray-200">
+                    <button id="print-doctor-report-btn" class="flex-1 py-2.5 main-gradient-box text-white font-bold rounded-2xl shadow-md hover-lift btn-shadow text-xs">
+                        <i class="fas fa-print mr-1"></i> Print / Save as PDF
+                    </button>
+                    <button id="dismiss-doctor-report-btn" class="py-2.5 px-4 soft-input font-bold rounded-2xl text-xs">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Month Picker Modal -->
+        <div id="month-picker-modal" class="hidden modal-backdrop">
+            <div class="glass-card rounded-3xl shadow-2xl p-5 w-full max-w-xs space-y-3">
+                <div class="flex justify-between items-center">
+                    <button id="prev-year-btn" class="p-1.5 rounded-full soft-input" aria-label="Previous Year"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg></button>
+                    <h3 id="picker-year-display" class="text-sm font-bold text-gray-800">2026</h3>
+                    <button id="next-year-btn" class="p-1.5 rounded-full soft-input" aria-label="Next Year"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></button>
+                </div>
+                <div id="month-grid" class="grid grid-cols-3 gap-1.5"></div>
+                <div class="flex justify-end pt-1">
+                    <button id="close-month-picker-btn" class="px-3 py-1.5 soft-input text-xs font-semibold rounded-xl">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Confirm Modal -->
+        <div id="confirm-modal" class="modal-backdrop hidden">
+            <div class="glass-card p-6 rounded-3xl w-full max-w-sm text-center space-y-3">
+                <h2 id="confirm-title" class="text-base font-bold text-gray-800"></h2>
+                <p id="confirm-message" class="text-xs text-gray-500 leading-relaxed"></p>
+                <div id="confirm-options-container" class="flex gap-2.5 pt-1"></div>
+            </div>
+        </div>
     </div>
 
-    <!-- Firebase SDKs -->
+    <!-- Service Worker Registration / Unregistration -->
     <script>
         if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/service-worker.js')
-                    .then(registration => {
-                        console.log('ServiceWorker registration successful with scope: ', registration.scope);
-                    })
-                    .catch(err => {
-                        console.log('ServiceWorker registration failed: ', err);
-                    });
+            navigator.serviceWorker.getRegistrations().then(function(registrations) {
+                for(let registration of registrations) {
+                    registration.unregister();
+                    console.log('ServiceWorker unregistered successfully.');
+                }
+            });
+            caches.keys().then((keyList) => {
+                return Promise.all(keyList.map((key) => {
+                    return caches.delete(key);
+                }));
+            }).then(() => {
+                console.log('All caches cleared.');
             });
         }
     </script>
